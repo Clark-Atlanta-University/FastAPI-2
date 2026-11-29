@@ -27,9 +27,9 @@ def get_book (book_id: int, db: Session = Depends (get_db)):
     book = db.query (Book).filter (Book.id == book_id).first ()
     if not book:
         raise HTTPException (status_code = 404, detail = "Book not found. ")
-        return book
+    return book
 
-@app.put ("/books/{book_id}, response_model = BookModel")
+@app.put ("/books/{book_id}", response_model = BookModel)
 def update_book (book_id: int, book: BookModel, db: Session = Depends (get_db)):
     db_book = db.query (Book).filter (Book.id == book_id).first ()
     if not db_book:
