@@ -37,3 +37,52 @@ python backup_s3.py
 - 'python client.py get-book --book-id 1'
 - 'python client.py update-book --book-id 1 --title "New Title" --author "New Author" --year 2021'
 - 'python client.py delete-book --book-id 1'
+
+## Additional Features
+
+### 1. Search by Author
+- Case-insensitive author search using SQLAlchemy's `ilike()`.
+- Supports partial author name matching.
+
+```http
+GET /books/author/Orwell
+```
+
+### 2. Year Range Filtering
+- Retrieves books published within a specified year range.
+- Implements SQLAlchemy's `between()` method.
+
+```http
+GET /books/year/1900/2000
+```
+
+### 3. Input Validation
+- Implements Pydantic field constraints.
+- Restricts publication years to 1800–2025.
+- Returns HTTP 422 for invalid input.
+
+### 4. Pagination
+- Supports dynamic `skip` and `limit` query parameters.
+- Implements SQLAlchemy's `offset()` and `limit()` methods.
+
+```http
+GET /books/?skip=0&limit=2
+```
+
+```bash
+python client.py get-books --skip 0 --limit 2
+```
+
+### 5. Book Cover Upload
+- Supports multipart file uploads using FastAPI.
+- Uploads images to AWS S3 using Boto3.
+- Generates unique object identifiers using UUID.
+- Stores the corresponding S3 URL in the SQLite database.
+
+```http
+POST /books/{book_id}/cover
+```
+
+```bash
+python client.py upload-cover --book-id 1 --file-path cover.jpg
+```
