@@ -11,6 +11,7 @@ class Book (Base):
     title = Column (String)
     author = Column (String)
     year = Column (Integer)
+    cover_url = Column (String, nullable = True)
 
 Base.metadata.create_all (engine)
 
